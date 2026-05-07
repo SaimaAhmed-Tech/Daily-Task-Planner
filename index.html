@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Daily Task Planner</title>
+
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <main class="app">
+
+        <section class="page active" id="homePage">
+            <div class="top-section">
+                <div class="top-icons">
+                    <span>☰</span>
+                </div>
+
+                <div class="theme-toggle" id="themeToggle">
+                    <div class="theme-switch">
+                        <span class="toggle-icon sun">☀️</span>
+                        <span class="toggle-icon moon">🌙</span>
+                        <div class="theme-slider"></div>
+                    </div>
+                </div>
+
+                <h1 id="presentDate">Today</h1>
+                <p id="quoteText">Stay focused and keep going.</p>
+                <p id="taskCount">0 tasks</p>
+            </div>
+
+            <div class="date-row" id="dateRow"></div>
+            <div class="search-section">
+                <input type="text" id="searchInput" placeholder="Search tasks..." />
+            </div>
+
+            <div class="filter-section">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="active">Active</button>
+                <button class="filter-btn" data-filter="completed">Completed</button>
+            </div>
+
+            <h2 id="selectedDateTitle">Tasks for Today</h2>
+
+            <ul id="taskList"></ul>
+
+            <button id="clearCompletedBtn">Clear Completed</button>
+        </section>
+
+        <section class="page" id="calendarPage">
+            <div class="simple-header">
+                <h2 id="calendarTitle">Month Calendar</h2>
+                <p>Dates with tasks are highlighted in dark purple.</p>
+            </div>
+
+            <div class="week-row">
+                <span>Sun</span>
+                <span>Mon</span>
+                <span>Tue</span>
+                <span>Wed</span>
+                <span>Thu</span>
+                <span>Fri</span>
+                <span>Sat</span>
+            </div>
+
+            <div class="calendar-grid" id="calendarGrid"></div>
+        </section>
+
+        <section class="page" id="addPage">
+            <div class="simple-header">
+                <h2 id="addPageTitle">Add New Task</h2>
+                <p>Add task details for any date.</p>
+            </div>
+
+            <div class="add-card">
+                <label for="taskDateInput">Selected Date</label>
+                <input type="date" id="taskDateInput" />
+
+                <label for="newTaskInput">Task Name</label>
+                <input type="text" id="newTaskInput" placeholder="Enter task name..." />
+
+                <label for="taskTimeInput">Task Time</label>
+                <input type="time" id="taskTimeInput" />
+
+                <label for="taskCategoryInput">Category</label>
+                <select id="taskCategoryInput">
+                    <option value="Study">📚 Study</option>
+                    <option value="College">🎓 College</option>
+                    <option value="Personal">🌸 Personal</option>
+                    <option value="Fitness">💪 Fitness</option>
+                    <option value="Other">✨ Other</option>
+                </select>
+
+                <label for="taskPriorityInput">Priority</label>
+                <select id="taskPriorityInput">
+                    <option value="Low">🟢 Low</option>
+                    <option value="Medium">🟡 Medium</option>
+                    <option value="High">🔴 High</option>
+                </select>
+
+                <button id="saveNewTaskBtn">Create Task</button>
+            </div>
+        </section>
+
+        <section class="page" id="progressPage">
+            <div class="simple-header">
+                <h2>Progress Report</h2>
+                <p>Track your selected day and monthly progress.</p>
+            </div>
+
+            <div class="progress-card">
+                <h3>Selected Day Progress</h3>
+                <div class="progress-bar">
+                    <div id="dailyProgressFill"></div>
+                </div>
+                <p id="dailyProgressText">0 completed out of 0 tasks</p>
+                <p class="percent-text" id="dailyProgressPercent">0% Completed</p>
+            </div>
+
+            <div class="progress-card">
+                <h3>Monthly Progress</h3>
+                <div class="progress-bar">
+                    <div id="monthlyProgressFill"></div>
+                </div>
+                <p id="monthlyProgressText">0 completed out of 0 tasks</p>
+                <p class="percent-text" id="monthlyProgressPercent">0% Completed</p>
+            </div>
+
+            <div class="stats-grid">
+                <div>
+                    <h3 id="totalTasksStat">0</h3>
+                    <p>Total</p>
+                </div>
+
+                <div>
+                    <h3 id="completedTasksStat">0</h3>
+                    <p>Completed</p>
+                </div>
+
+                <div>
+                    <h3 id="pendingTasksStat">0</h3>
+                    <p>Pending</p>
+                </div>
+            </div>
+
+            <div class="pie-card">
+                <h3>Task Completion Chart</h3>
+
+                <div class="pie-chart" id="pieChart"></div>
+
+                <div class="chart-labels">
+                    <div>
+                        <span class="label-box completed-color"></span>
+                        Completed
+                    </div>
+
+                    <div>
+                        <span class="label-box pending-color"></span>
+                        Pending
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="page" id="profilePage">
+            <div class="simple-header">
+                <h2>Profile</h2>
+                <p>Profile section kept for future login feature.</p>
+            </div>
+
+            <div class="profile-card">
+                <div class="avatar">S</div>
+
+                <h3>Saima Ahmed</h3>
+                <p class="profile-role">IT Student</p>
+
+                <div class="profile-info">
+                    <p><strong>GitHub:</strong> SaimaAhmed-Tech</p>
+                    <p><strong>Project:</strong> Daily Task Planner</p>
+                    <p><strong>Tech Stack:</strong> HTML, CSS, JavaScript</p>
+                    <p><strong>Storage:</strong> LocalStorage</p>
+                </div>
+
+                <p class="coming-soon">
+                    Login and profile backend will be added in a future version.
+                </p>
+
+                <button id="clearAllDataBtn">Clear All Data</button>
+            </div>
+
+        </section>
+
+        <nav class="bottom-nav">
+            <button class="nav-btn active" data-page="homePage">
+                <span class="nav-icon">🏠
+
+                </span>
+                <span>Home</span>
+            </button>
+
+            <button class="nav-btn" data-page="calendarPage">
+                <span class="nav-icon">📅</span>
+                <span>Month</span>
+            </button>
+
+            <button class="plus-btn" data-page="addPage">+</button>
+
+            <button class="nav-btn" data-page="progressPage">
+                <span class="nav-icon">📊</span>
+                <span>Graph</span>
+            </button>
+
+            <button class="nav-btn" data-page="profilePage">
+                <span class="nav-icon">👤</span>
+                <span>Profile</span>
+            </button>
+        </nav>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
